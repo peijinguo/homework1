@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言板</title>
+</head>
+<body>
+    <h1>輸入留言</h1>
+    <form action="/message" method="post">
+        稱呼 <input type="text" name="name"><br><br>
+        留言 <input type="text" name="content"><br><br>
+        <button>送出留言</button>
+    </form>
+
+    <h2>留言列表</h2>
+    <% data.forEach(function(message){ %>
+        <p>稱呼：<%= message.name %></p>
+        <p>留言：<%= message.content %></p>
+        <hr>
+    <% }); %>
+</body>
+</html>
